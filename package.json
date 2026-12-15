@@ -1,0 +1,30 @@
+{
+  "name": "egyptian-traveler-erp",
+  "version": "1.0.0",
+  "description": "Egyptian Traveler ERP - نظام مخازن وإنتاج مخصص لمصنع مستلزمات وشنط السفر",
+  "author": "م/ باسل أشرف (01014543845)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist --branch main",
+    "seed:build": "python3 scripts/build_seed.py",
+    "db:migrate:local": "wrangler d1 migrations apply egyptian-traveler-erp-production --local",
+    "db:migrate:prod": "wrangler d1 migrations apply egyptian-traveler-erp-production --remote",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local",
+    "test:api": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.12.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "@hono/vite-build": "^1.2.0",
+    "@hono/vite-dev-server": "^0.18.2",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.5",
+    "wrangler": "^4.4.0"
+  }
+}
