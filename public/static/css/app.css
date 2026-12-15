@@ -156,5 +156,21 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff}
  .card{border:0;padding:0}
  .tbl-wrap{overflow:visible}
  .tbl th{position:static}
- @page{margin:12mm}
+ @page{margin:12mm 10mm 16mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#555}}
+ thead{display:table-header-group}
+ tfoot{display:table-footer-group}
+ tr,.sigs,.meta{break-inside:avoid;page-break-inside:avoid}
+ .paper .sigs{break-before:avoid}
+ .paper .pf{break-inside:avoid}
+}
+
+/* ---------- mobile polish ---------- */
+.tbl-wrap{-webkit-overflow-scrolling:touch}
+.tbl-wrap .tbl{min-width:560px}
+@media(max-width:560px){
+ .btn{padding:9px 12px}
+ .btn.lg{width:100%;justify-content:center}
+ h1.pt{font-size:18px}
+ .modal,.ov>div{max-width:100%!important;width:100%!important}
+ input,select,textarea{font-size:16px}
 }

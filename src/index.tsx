@@ -69,20 +69,20 @@ const shell = (
       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
       <meta name="theme-color" content="#0f3d3e" />
       <title>Egyptian Traveler ERP</title>
-      <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
-      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-      <link href="/static/css/app.css?v=1" rel="stylesheet" />
+      <link href="/static/vendor/fa/css/all.min.css" rel="stylesheet" />
+      <link href="/static/vendor/cairo/cairo.css" rel="stylesheet" />
+      <link href="/static/css/app.css?v=2" rel="stylesheet" />
     </head>
     <body>
       <div id="app"><div class="boot">جارِ التحميل…</div></div>
-      <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-      <script src="/static/js/core.js?v=1"></script>
-      <script src="/static/js/s_main.js?v=1"></script>
-      <script src="/static/js/s_docs.js?v=1"></script>
-      <script src="/static/js/s_docs2.js?v=1"></script>
-      <script src="/static/js/s_prod.js?v=1"></script>
-      <script src="/static/js/s_admin.js?v=1"></script>
+      <script src="/static/vendor/axios.min.js"></script>
+      <script src="/static/vendor/JsBarcode.all.min.js"></script>
+      <script src="/static/js/core.js?v=2"></script>
+      <script src="/static/js/s_main.js?v=2"></script>
+      <script src="/static/js/s_docs.js?v=2"></script>
+      <script src="/static/js/s_docs2.js?v=2"></script>
+      <script src="/static/js/s_prod.js?v=2"></script>
+      <script src="/static/js/s_admin.js?v=2"></script>
     </body>
   </html>
 )
