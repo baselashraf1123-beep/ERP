@@ -77,7 +77,12 @@ const shell = (
       <div id="app"><div class="boot">جارِ التحميل…</div></div>
       <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-      <script src="/static/js/app.js?v=1"></script>
+      <script src="/static/js/core.js?v=1"></script>
+      <script src="/static/js/s_main.js?v=1"></script>
+      <script src="/static/js/s_docs.js?v=1"></script>
+      <script src="/static/js/s_docs2.js?v=1"></script>
+      <script src="/static/js/s_prod.js?v=1"></script>
+      <script src="/static/js/s_admin.js?v=1"></script>
     </body>
   </html>
 )
