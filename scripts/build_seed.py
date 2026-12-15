@@ -37,6 +37,13 @@ COLOR_RX = [
 CANON = {c[0] for c in COLORS}
 
 
+def norm(s):
+    s = (s or '').lower()
+    s = re.sub(r'[\u064B-\u0652\u0640]', '', s)
+    s = re.sub(r'[إأآ]', 'ا', s).replace('ى', 'ي').replace('ة', 'ه')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
 def ws(s):
     return re.sub(r'\s+', ' ', (s or '').replace('\xa0', ' ').replace('\t', ' ')).strip()
 
@@ -336,8 +343,8 @@ rows = []
 for n, it in enumerate(items, 1):
     it['id'] = n
     rows.append((n, it['code'], it['name'], group_ids.get(it['group']) if it['group'] else None, it['unit'], it['role'], it['wh'],
-                 it['fam'], it['model'], it['size'], it['color'], it['track'], it['active'], it['notes']))
-multi('items', ['id', 'code', 'name', 'group_id', 'unit', 'role', 'default_wh', 'family_id', 'model', 'size', 'color', 'track_batch', 'active', 'notes'], rows, 30)
+                 it['fam'], it['model'], it['size'], it['color'], it['track'], it['active'], it['notes'], norm(it['code'] + ' ' + it['name'] + ' ' + (it['model'] or ''))))
+multi('items', ['id', 'code', 'name', 'group_id', 'unit', 'role', 'default_wh', 'family_id', 'model', 'size', 'color', 'track_batch', 'active', 'notes', 'search'], rows, 30)
 
 # recipes
 rid = 0

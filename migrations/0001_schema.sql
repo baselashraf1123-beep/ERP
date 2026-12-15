@@ -30,6 +30,7 @@ CREATE TABLE items (
   min_qty REAL DEFAULT 0,
   active INTEGER DEFAULT 1,
   notes TEXT,
+  search TEXT,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX idx_items_family ON items(family_id);
