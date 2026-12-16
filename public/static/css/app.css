@@ -30,11 +30,15 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 main{flex:1;min-width:0;padding:18px;max-width:1400px}
 .scrim{display:none}
 @media(max-width:900px){
- .side{position:fixed;right:0;top:54px;z-index:40;transform:translateX(105%);transition:.2s;box-shadow:-4px 0 18px rgba(0,0,0,.2)}
- .side.open{transform:none}
+ html,body{overflow-x:hidden;max-width:100%}
+ .side{position:fixed;right:0;top:54px;bottom:0;overflow-y:auto;z-index:40;visibility:hidden;opacity:0;transform:translateX(40px);transition:transform .2s,opacity .2s,visibility 0s .2s;box-shadow:-4px 0 18px rgba(0,0,0,.2)}
+ .side.open{visibility:visible;opacity:1;transform:none;transition:transform .2s,opacity .2s}
  .scrim.show{display:block;position:fixed;inset:54px 0 0 0;background:rgba(0,0,0,.35);z-index:35}
  main{padding:12px}
- .topbar .scan{width:140px}
+ .topbar .scan{width:auto;flex:1 1 120px;max-width:none;min-width:0}
+ .topbar .grow{display:none}
+ .topbar{gap:6px;padding:8px 8px}
+ .topbar .iconbtn{flex:none}
  .topbar .who small,.topbar .who .nm{display:none}
 }
 @media(min-width:901px){#menu-btn{display:none}}
@@ -166,8 +170,10 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff}
 
 /* ---------- mobile polish ---------- */
 .tbl-wrap{-webkit-overflow-scrolling:touch}
-.tbl-wrap .tbl{min-width:560px}
+.tbl-wrap .tbl:has(th:nth-child(5)){min-width:560px}
 @media(max-width:560px){
+ .topbar .brand span{display:none}
+ .topbar .who{display:none}
  .btn{padding:9px 12px}
  .btn.lg{width:100%;justify-content:center}
  h1.pt{font-size:18px}
