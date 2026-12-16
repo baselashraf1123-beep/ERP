@@ -153,7 +153,7 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff}
 
 @media print{
  body{background:#fff;font-size:12px}
- .no-print,.topbar,.side,.scrim,#toasts,.ov{display:none!important}
+ .no-print,.topbar,.side,.scrim,#toasts,.ov,h1.pt .btn,h1.pt .sp,.filters,.tabs,.tbl .btn{display:none!important}
  .layout{display:block}
  main{padding:0;max-width:none}
  .paper{border:0;padding:0;max-width:none}
