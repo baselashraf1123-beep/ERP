@@ -114,10 +114,10 @@ route(/^\/settings$/, async (el) => {
     await PUT('/settings', { company_name: $('#s-name').value, company_sub: $('#s-sub').value, label_w: $('#s-lw').value, label_h: $('#s-lh').value, session_hours: $('#s-sess').value, approval_mode: $('#s-mode').value, sensitive_reasons: JSON.stringify($$('.s-sens').filter((c) => c.checked && !c.disabled).map((c) => c.value)) })
     S.L = await GET('/lookups'); toast('تم الحفظ')
   })
-  $('#s-backup').onclick = (e) => act(e.currentTarget, async () => {
+  $('#s-backup').onclick = (e) => { const btn = e.currentTarget; return act(btn, async () => {
     const meta = await GET('/export/meta'); const out = { ...meta, data: {} }
     const total = meta.tables.reduce((a, t) => a + t.rows, 0); let done = 0
-    const btn = e.currentTarget; const lbl = btn.innerHTML
+    const lbl = btn.innerHTML
     for (const t of meta.tables) {
       out.data[t.name] = []; let after = 0
       while (true) {
@@ -128,8 +128,8 @@ route(/^\/settings$/, async (el) => {
       }
     }
     btn.innerHTML = lbl
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = `erp-backup-${today()}.json`; a.click()
-  }, 'تم تنزيل النسخة')
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = `erp-backup-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500)
+  }, 'تم تنزيل النسخة') }
 })
 
 // ------------------------------------------------------------ audit log
