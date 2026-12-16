@@ -162,7 +162,7 @@ r = await admin.get('/recipes/PP01/full'); ok(r.lines.length === 1 && r.lines[0]
 r = await admin.put('/recipes/PP01/full', { lines: [{ item_id: exItem.item_id, qty_set: 0 }] }); ok(r.s === 400, 'منع بند بكمية صفر')
 
 console.log('# 7) التقارير والإدارة')
-for (const p of ['/reports/dashboard', '/reports/below-min', '/reports/stock-summary', '/reports/reservations', '/reports/movements', '/reports/wo-progress', '/reports/batch-stock', '/reports/audit', '/approvals', '/audit', '/settings', '/export']) { const x = await admin.get(p); ok(x.s === 200, 'GET ' + p) }
+for (const p of ['/reports/dashboard', '/reports/below-min', '/reports/stock-summary', '/reports/reservations', '/reports/movements', '/reports/wo-progress', '/reports/batch-stock', '/reports/audit', '/approvals', '/audit', '/settings', '/export/meta']) { const x = await admin.get(p); ok(x.s === 200, 'GET ' + p) }
 r = await viewer.get('/reports/dashboard'); ok(r.s === 200, 'المشاهد يرى لوحة المتابعة')
 r = await keeper.get('/reports/movements'); ok(r.s === 403, 'أمين المخزن لا يرى تقارير الحركة')
 r = await viewer.get('/audit'); ok(r.s === 403, 'المشاهد لا يرى سجل التدقيق')
