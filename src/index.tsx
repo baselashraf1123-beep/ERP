@@ -71,18 +71,18 @@ const shell = (
       <title>Egyptian Traveler ERP</title>
       <link href="/static/vendor/fa/css/all.min.css" rel="stylesheet" />
       <link href="/static/vendor/cairo/cairo.css" rel="stylesheet" />
-      <link href="/static/css/app.css?v=2" rel="stylesheet" />
+      <link href="/static/css/app.css?v=4" rel="stylesheet" />
     </head>
     <body>
       <div id="app"><div class="boot">جارِ التحميل…</div></div>
       <script src="/static/vendor/axios.min.js"></script>
       <script src="/static/vendor/JsBarcode.all.min.js"></script>
-      <script src="/static/js/core.js?v=2"></script>
-      <script src="/static/js/s_main.js?v=2"></script>
-      <script src="/static/js/s_docs.js?v=2"></script>
-      <script src="/static/js/s_docs2.js?v=2"></script>
-      <script src="/static/js/s_prod.js?v=2"></script>
-      <script src="/static/js/s_admin.js?v=2"></script>
+      <script src="/static/js/core.js?v=4"></script>
+      <script src="/static/js/s_main.js?v=4"></script>
+      <script src="/static/js/s_docs.js?v=4"></script>
+      <script src="/static/js/s_docs2.js?v=4"></script>
+      <script src="/static/js/s_prod.js?v=4"></script>
+      <script src="/static/js/s_admin.js?v=4"></script>
     </body>
   </html>
 )

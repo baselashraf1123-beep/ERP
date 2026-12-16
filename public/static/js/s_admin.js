@@ -109,12 +109,27 @@ route(/^\/settings$/, async (el) => {
    <div class="fld"><label class="f">نظام الاعتماد</label><select class="inp" id="s-mode"><option value="tiered" ${s.approval_mode !== 'all_admin' ? 'selected' : ''}>متدرّج: المشرف يعتمد العادي والمدير يعتمد الحسّاس</option><option value="all_admin" ${s.approval_mode === 'all_admin' ? 'selected' : ''}>كل المستندات يعتمدها المدير فقط</option></select></div></div>
    <h3>الأسباب التي يعتمدها المدير فقط (إضافةً للأساسية)</h3><div class="btns">${allReasons.map((r) => `<label style="display:flex;gap:5px;align-items:center;background:#f3f6f6;padding:4px 10px;border-radius:8px"><input type="checkbox" class="s-sens" value="${r.key}" ${sens.includes(r.key) || r.sensitive ? 'checked' : ''} ${r.sensitive ? 'disabled' : ''}> ${esc(r.type)} - ${esc(r.label)}</label>`).join('')}</div>
    <div class="btns" style="margin-top:14px"><button class="btn pri" id="s-save">حفظ الإعدادات</button></div></div>
-  <div class="card"><h2>نسخة احتياطية</h2><p class="mut">تنزيل ملف JSON بكل بيانات المخازن والإنتاج والمستندات. يُنصح بالتنزيل بشكل دوري وحفظه خارج النظام.</p><button class="btn" id="s-backup"><i class="fas fa-download"></i> تنزيل نسخة احتياطية الآن</button></div>`
+  <div class="card"><h2>نسخة احتياطية</h2><p class="mut">تنزيل ملف JSON بكل بيانات المخازن والإنتاج والمستندات (يُجمَّع على دفعات حتى مع البيانات الكبيرة). يُنصح بالتنزيل أسبوعياً وحفظه خارج النظام. على Cloudflare تتوفر أيضاً استعادة القاعدة لأي لحظة خلال 30 يوماً (D1 Time Travel).</p><button class="btn" id="s-backup"><i class="fas fa-download"></i> تنزيل نسخة احتياطية الآن</button></div>`
   $('#s-save').onclick = (e) => act(e.currentTarget, async () => {
     await PUT('/settings', { company_name: $('#s-name').value, company_sub: $('#s-sub').value, label_w: $('#s-lw').value, label_h: $('#s-lh').value, session_hours: $('#s-sess').value, approval_mode: $('#s-mode').value, sensitive_reasons: JSON.stringify($$('.s-sens').filter((c) => c.checked && !c.disabled).map((c) => c.value)) })
     S.L = await GET('/lookups'); toast('تم الحفظ')
   })
-  $('#s-backup').onclick = (e) => act(e.currentTarget, async () => { const d = await GET('/export'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = `erp-backup-${today()}.json`; a.click() }, 'تم تنزيل النسخة')
+  $('#s-backup').onclick = (e) => act(e.currentTarget, async () => {
+    const meta = await GET('/export/meta'); const out = { ...meta, data: {} }
+    const total = meta.tables.reduce((a, t) => a + t.rows, 0); let done = 0
+    const btn = e.currentTarget; const lbl = btn.innerHTML
+    for (const t of meta.tables) {
+      out.data[t.name] = []; let after = 0
+      while (true) {
+        const r = await GET(`/export/${t.name}`, { after, limit: meta.page })
+        out.data[t.name].push(...r.rows); done += r.rows.length
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${Math.round((done / Math.max(1, total)) * 100)}%`
+        if (r.next == null) break; after = r.next
+      }
+    }
+    btn.innerHTML = lbl
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = `erp-backup-${today()}.json`; a.click()
+  }, 'تم تنزيل النسخة')
 })
 
 // ------------------------------------------------------------ audit log

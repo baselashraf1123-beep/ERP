@@ -89,7 +89,16 @@ async function docForm(el, { type, doc }) {
     const ex = !dirCol() && st.lines.find((l) => l.item_id === it.id)
     if (ex) { ex.qty = (+ex.qty || 0) + 1; drawLines(); return toast(`زادت كمية ${it.name}`) }
     const l = { item_id: it.id, code: it.code, name: it.name, unit: it.unit, track_batch: it.track_batch, qty: 1, batch_no: '', batch_id: '', dir: type === 'convert' ? -1 : 1, notes: '', avail: null }
-    st.lines.push(l); await refreshAvail(l); drawLines()
+    // تعبئة المخزن تلقائياً من المخزن الافتراضي لأول صنف (يقلل أخطاء اختيار المخزن)
+    sync()
+    let whSet = false
+    if (it.default_wh && !st.lines.length) {
+      if (type === 'receipt' && !st.wh_to) { st.wh_to = it.default_wh; whSet = true }
+      else if (['issue', 'transfer', 'adjust'].includes(type) && !st.wh_from) { st.wh_from = it.default_wh; whSet = true }
+      else if (type === 'convert' && !st.wh_from) { st.wh_from = it.default_wh; whSet = true }
+    }
+    st.lines.push(l); await refreshAvail(l)
+    if (whSet) { draw(); toast('تم اختيار المخزن تلقائياً حسب الصنف') } else drawLines()
     const ins = $$('#lines [data-k=qty]'); const last = ins[ins.length - 1]; if (last) { last.focus(); last.select() }
   }
   async function loadWo(kind) {

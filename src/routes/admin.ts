@@ -174,13 +174,22 @@ admin.put('/settings', async (c) => {
   return c.json({ ok: true })
 })
 
-// ------------------------------------------------------------------ BACKUP (JSON export, admin)
-admin.get('/export', async (c) => {
+// ------------------------------------------------------------------ BACKUP (chunked JSON export, admin)
+// Chunked so that large databases never hit Worker memory/time limits: the browser pulls one page at a time.
+const EXPORT_TABLES = ['settings', 'counters', 'warehouses', 'units', 'colors', 'models', 'sizes', 'stages', 'item_groups', 'families', 'items', 'recipes', 'recipe_lines', 'batches', 'stock', 'documents', 'doc_lines', 'stock_moves', 'work_orders', 'wo_materials', 'wo_stage_log', 'counts', 'count_lines', 'audit_log']
+admin.get('/export/meta', async (c) => {
   if (c.get('user').role !== 'admin') throw new AppError('للمدير فقط', 403)
-  const tables = ['items', 'families', 'recipes', 'recipe_lines', 'stock', 'batches', 'documents', 'doc_lines', 'stock_moves', 'work_orders', 'wo_materials', 'wo_stage_log', 'counts', 'count_lines', 'audit_log']
-  const out: any = { exported_at: nowIso(), system: DEVELOPER.system }
-  for (const t of tables) out[t] = (await c.env.DB.prepare(`SELECT * FROM ${t}`).all()).results
-  await audit(c, 'export_backup')
-  c.header('Content-Disposition', `attachment; filename="erp-backup-${nowIso().slice(0, 10)}.json"`)
-  return c.json(out)
+  await audit(c, 'export_backup_start')
+  const tables: any[] = []
+  for (const t of EXPORT_TABLES) tables.push({ name: t, rows: ((await c.env.DB.prepare(`SELECT COUNT(*) n FROM ${t}`).first()) as any).n })
+  return c.json({ exported_at: nowIso(), system: DEVELOPER.system, version: 1, page: 2000, tables })
+})
+admin.get('/export/:table', async (c) => {
+  if (c.get('user').role !== 'admin') throw new AppError('للمدير فقط', 403)
+  const t = c.req.param('table')
+  if (!EXPORT_TABLES.includes(t)) throw new AppError('جدول غير معروف', 404)
+  const after = Math.max(0, Number(c.req.query('after') || 0)) || 0
+  const limit = Math.min(5000, Math.max(1, Number(c.req.query('limit') || 2000)))
+  const rows = (await c.env.DB.prepare(`SELECT rowid AS _rid, * FROM ${t} WHERE rowid>? ORDER BY rowid LIMIT ?`).bind(after, limit).all()).results as any[]
+  return c.json({ table: t, rows, next: rows.length === limit ? rows[rows.length - 1]._rid : null })
 })
